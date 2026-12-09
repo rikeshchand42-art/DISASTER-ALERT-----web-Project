@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Sita Sharma",
+      "email": "sita.noterms@example.com",
+      "location": "Pokhara, Gandaki",
+      "password": "Password@123",
+      "confirmPassword": "Password@123",
+      "acceptedTerms": false
+    }
+order: 3500
