@@ -154,12 +154,3 @@ Open `http://localhost:5173`.
 
 ---
 
-## Demonstration Video Guide (English, 5:00 – 5:59)
-
-1. **0:00 – 0:45 — Introduction & GitHub Commits**: Introduce the Disaster Alert & Community Notification System (Sprint 1 & Sprint 2), show the public GitHub repository and Conventional Commit history (`chore`, `feat`, `test`, `docs`).
-2. **0:45 – 2:00 — Backend Middleware Walkthrough**: Show `securityHeaders.js`, `rateLimiter.js`, `validateRequest.js`, `logger.js`, `authMiddleware.js`, `notFound.js`, and `errorHandler.js` in `backend/src/middleware/`, and run `npm test` + `npm run dev`.
-3. **2:00 – 3:00 — Frontend Folder Structure**: Walk through `frontend/src/` (`config`, `services`, `context`, `utils`, `components`, `pages`).
-4. **3:00 – 4:00 — Landing Page Tour**: Demonstrate the responsive DisasterAlert landing page (`/`), sample alert feed, hazard coverage, features, and mobile navigation menu.
-5. **4:00 – 5:15 — Registration, Terms & Conditions, and Login**: Open `/register`, test validation (including required Terms checkbox), open `/terms`, register a new user, verify redirect to `/dashboard`, sign out, and sign back in on `/login`.
-6. **5:15 – 5:45 — Closing**: Show backend request logs (`logger.js`) and database record (`npm run db:show`) confirming `accepted_terms = true`.
-
