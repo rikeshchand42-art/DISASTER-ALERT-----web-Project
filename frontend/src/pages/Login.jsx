@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import AlertBanner from "../components/ui/AlertBanner";
 import Input from "../components/ui/Input";
@@ -9,13 +9,22 @@ import { useAuth } from "../context/authStore";
 import { validateLogin } from "../utils/validators";
 
 export default function Login() {
-  const { login } = useAuth();
+  const { user, loading, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const registrationMessage = location.state?.message || "";
 
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({
+    email: location.state?.email || "",
+    password: "",
+  });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  if (!loading && user) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -69,6 +78,12 @@ export default function Login() {
       }
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        {registrationMessage && !serverError && (
+          <AlertBanner variant="success" title="Registration complete">
+            {registrationMessage}
+          </AlertBanner>
+        )}
+
         {serverError && (
           <AlertBanner variant="error" title="Sign in failed">
             {serverError}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import AlertBanner from "../components/ui/AlertBanner";
 import Input from "../components/ui/Input";
@@ -9,7 +9,7 @@ import { useAuth } from "../context/authStore";
 import { validateRegister } from "../utils/validators";
 
 export default function Register() {
-  const { register } = useAuth();
+  const { user, loading, register } = useAuth();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -24,6 +24,10 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  if (!loading && user) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   function handleChange(event) {
     const { name, type, checked, value } = event.target;
@@ -57,7 +61,12 @@ export default function Register() {
         confirmPassword: form.confirmPassword,
         acceptedTerms: form.acceptedTerms,
       });
-      navigate("/dashboard");
+      navigate("/login", {
+        state: {
+          message: "Account created successfully. Please sign in.",
+          email: form.email.trim(),
+        },
+      });
     } catch (error) {
       setServerError(
         error.message || "Registration failed. Please verify your details."

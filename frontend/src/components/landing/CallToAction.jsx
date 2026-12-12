@@ -20,12 +20,7 @@ export default function CallToAction() {
             <Button as={Link} to="/register">
               Create Account
             </Button>
-            <Button
-              as={Link}
-              to="/terms"
-              variant="outline"
-              className="border-slate-600 bg-transparent text-white hover:bg-slate-800"
-            >
+            <Button as={Link} to="/terms" variant="secondary">
               Read Terms
             </Button>
           </div>

@@ -39,11 +39,8 @@ export async function register(req, res) {
     acceptedTerms: req.body.acceptedTerms === true,
   });
 
-  const token = signToken(user.id);
-  res.cookie(COOKIE_NAME, token, cookieOptions);
   res.status(201).json({
     message: "Registered successfully",
-    token,
     user,
   });
 }
@@ -77,6 +74,7 @@ export async function login(req, res) {
       status: user.status,
       accepted_terms: user.accepted_terms,
       terms_accepted_at: user.terms_accepted_at,
+      created_at: user.created_at,
     },
   });
 }

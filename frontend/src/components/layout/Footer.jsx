@@ -57,10 +57,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>
-            ST5007CEM Web Development — Sprint 2 | Ritesh Chand
-          </p>
+        <div className="mt-8 flex flex-col items-center gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:justify-end">
           <p>&copy; {year} Disaster Alert System. All rights reserved.</p>
         </div>
       </Container>

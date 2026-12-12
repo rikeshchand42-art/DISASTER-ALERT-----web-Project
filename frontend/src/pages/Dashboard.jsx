@@ -5,6 +5,20 @@ import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
 import { useAuth } from "../context/authStore";
 
+function formatCreatedAt(value) {
+  if (!value) return "Unavailable";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Unavailable";
+  return date.toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+}
+
 export default function Dashboard() {
   const { user, loading, logout } = useAuth();
 
@@ -20,12 +34,19 @@ export default function Dashboard() {
     return <Navigate to="/login" replace />;
   }
 
+  const createdAtFormatted = formatCreatedAt(user.created_at);
+
   return (
     <section className="bg-slate-50 py-12 sm:py-16">
       <Container className="max-w-4xl">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <Badge tone="safe">Authenticated Session</Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="safe">Authenticated Session</Badge>
+              <Badge tone={user.role === "admin" ? "warning" : "neutral"}>
+                Role: {user.role}
+              </Badge>
+            </div>
             <h1 className="mt-2 text-3xl font-bold tracking-tight text-navy-900">
               Welcome, {user.name}
             </h1>
@@ -38,12 +59,43 @@ export default function Dashboard() {
           </Button>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Card>
+            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+              User Name
+            </p>
+            <p className="mt-2 text-lg font-bold text-navy-900">{user.name}</p>
+          </Card>
+
+          <Card>
+            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+              Role
+            </p>
+            <p className="mt-2 text-lg font-bold text-navy-900 capitalize">
+              {user.role}
+            </p>
+          </Card>
+
+          <Card>
+            <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+              Account Created
+            </p>
+            <p className="mt-2 text-sm font-semibold text-navy-900">
+              {createdAtFormatted}
+            </p>
+          </Card>
+        </div>
+
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <Card>
             <h2 className="text-base font-bold text-navy-900">
               Account Details
             </h2>
             <dl className="mt-4 space-y-2.5 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Full Name</dt>
+                <dd className="font-medium text-slate-900">{user.name}</dd>
+              </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-slate-500">Email</dt>
                 <dd className="font-medium text-slate-900">{user.email}</dd>
@@ -64,6 +116,12 @@ export default function Dashboard() {
                 <dt className="text-slate-500">Role &amp; Status</dt>
                 <dd className="font-medium text-slate-900 uppercase">
                   {user.role} &middot; {user.status}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-slate-500">Created At</dt>
+                <dd className="font-medium text-slate-900">
+                  {createdAtFormatted}
                 </dd>
               </div>
             </dl>
