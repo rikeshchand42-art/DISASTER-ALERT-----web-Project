@@ -11,6 +11,8 @@ import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initdb.js";
 import authRoutes from "./src/routes/authRoute.js";
 import termsRoutes from "./src/routes/termsRoute.js";
+import alertRoutes from "./src/routes/alertRoute.js";
+import userRoutes from "./src/routes/userRoute.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -30,8 +32,8 @@ app.use("/api", apiLimiter);
 app.get("/", (req, res) => {
   res.json({
     message: "Disaster Alert and Community Notification System API",
-    sprint: "Sprint 2 - Backend Middleware & Frontend Foundation",
-    version: "2.0.0",
+    sprint: "Sprint 4 - Alerts CRUD, RBAC & Full Frontend Pages",
+    version: "4.0.0",
   });
 });
 
@@ -48,13 +50,15 @@ app.get("/api/about", (req, res) => {
     project: "Disaster Alert and Community Notification System",
     author: "Ritesh Chand",
     module: "ST5007CEM Web Development",
-    sprint: "Sprint 2",
-    version: "v2.0.0",
+    sprint: "Sprint 4",
+    version: "v4.0.0",
   });
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/terms", termsRoutes);
+app.use("/api/alerts", alertRoutes);
+app.use("/api/users", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
