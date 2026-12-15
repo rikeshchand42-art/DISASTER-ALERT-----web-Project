@@ -4,10 +4,12 @@ import Container from "./Container";
 import Button from "../ui/Button";
 import { useAuth } from "../../context/authStore";
 
-const sectionLinks = [
-  { label: "Hazards", href: "/#hazards" },
-  { label: "Features", href: "/#features" },
-  { label: "How it works", href: "/#how-it-works" },
+const navLinks = [
+  { label: "Alerts", to: "/alerts" },
+  { label: "Shelters", to: "/shelters" },
+  { label: "Preparedness", to: "/preparedness" },
+  { label: "Hotlines", to: "/contacts" },
+  { label: "Terms", to: "/terms" },
 ];
 
 export default function Navbar() {
@@ -36,30 +38,29 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {sectionLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-alert-600"
+          {navLinks.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`text-sm font-medium transition-colors hover:text-alert-600 ${
+                location.pathname === item.to
+                  ? "text-alert-600"
+                  : "text-slate-600"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <Link
-            to="/terms"
-            className={`text-sm font-medium transition-colors hover:text-alert-600 ${
-              location.pathname === "/terms"
-                ? "text-alert-600"
-                : "text-slate-600"
-            }`}
-          >
-            Terms &amp; Conditions
-          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin" variant="ghost">
+                  Admin
+                </Button>
+              )}
               <Button as={Link} to="/dashboard" variant="outline">
                 Dashboard
               </Button>
@@ -93,23 +94,16 @@ export default function Navbar() {
       {open && (
         <div className="border-t border-slate-200 bg-white md:hidden">
           <Container className="flex flex-col gap-1 py-4">
-            {sectionLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
+            {navLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
                 onClick={() => setOpen(false)}
                 className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
-            <Link
-              to="/terms"
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Terms &amp; Conditions
-            </Link>
             <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
               {user ? (
                 <>

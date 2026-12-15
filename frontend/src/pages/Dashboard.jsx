@@ -138,12 +138,23 @@ export default function Dashboard() {
               </span>
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Alert feed integration and incident reporting will expand in
-              upcoming sprints on top of this authenticated portal.
+              Manage active disaster advisories, review preparedness guides, or
+              update your notification profile.
             </p>
-            <div className="mt-5">
-              <Button as={Link} to="/terms" variant="outline">
-                Review Terms &amp; Conditions
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button as={Link} to="/alerts">
+                Disaster Alerts
+              </Button>
+              <Button as={Link} to="/profile" variant="outline">
+                Edit Profile
+              </Button>
+              {user.role === "admin" && (
+                <Button as={Link} to="/admin" variant="secondary">
+                  Admin RBAC Panel
+                </Button>
+              )}
+              <Button as={Link} to="/terms" variant="ghost">
+                Review Terms
               </Button>
             </div>
           </Card>

@@ -22,18 +22,23 @@ export default function Footer() {
             <p className="text-sm font-semibold text-white">Quick Links</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link to="/" className="hover:text-white">
-                  Home
+                <Link to="/alerts" className="hover:text-white">
+                  Live Disaster Alerts
                 </Link>
               </li>
               <li>
-                <Link to="/login" className="hover:text-white">
-                  Citizen &amp; Admin Login
+                <Link to="/shelters" className="hover:text-white">
+                  Emergency Shelters
                 </Link>
               </li>
               <li>
-                <Link to="/register" className="hover:text-white">
-                  Create Account
+                <Link to="/preparedness" className="hover:text-white">
+                  Preparedness Guides
+                </Link>
+              </li>
+              <li>
+                <Link to="/contacts" className="hover:text-white">
+                  Emergency Hotlines
                 </Link>
               </li>
               <li>
