@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Disaster Alert System - Sprint 4 (Alerts CRUD & RBAC)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. List Alerts (Public)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/alerts"
+      }
+    },
+    {
+      "name": "2. Create Alert (Admin / Responder)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/alerts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Heavy Rainfall Advisory — Pokhara Valley\",\n  \"description\": \"Continuous rainfall expected over the next 12 hours near Seti River.\",\n  \"category\": \"weather\",\n  \"severity\": \"high\",\n  \"location\": \"Pokhara, Kaski\",\n  \"instructions\": \"Stay away from riverbanks and monitor local ward updates.\",\n  \"status\": \"active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Update Alert (Admin / Responder)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/alerts/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"monitoring\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Delete Alert (Admin Only - 403 for Responder/User)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/alerts/1"
+      }
+    },
+    {
+      "name": "5. List Users (Admin Only - RBAC)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
