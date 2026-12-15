@@ -6,6 +6,34 @@
 
 ---
 
+## Sprint 4 Overview
+
+Sprint 4 builds on the authentication and middleware foundation and adds:
+1. **Full Frontend Pages**: `/` (Home), `/alerts` (Live Disaster Alerts CRUD), `/alerts/:id` (Alert Detail), `/shelters` (Emergency Shelters & Safe Zones), `/preparedness` (Preparedness Guides & Go-Bag Checklist), `/contacts` (Emergency Hotlines), `/profile` (Account & Password Settings), `/dashboard`, `/admin` (RBAC User Management), `/login`, `/register`, `/terms`.
+2. **Strengthened Login & Registration Validation**: Client-side `onBlur` + submit validation, live password strength meter, and matching server-side complexity/phone/terms checks.
+3. **Disaster Alerts CRUD (`/api/alerts`)**: Create, retrieve (with search/category/severity/status filters), update, and delete disaster alerts backed by PostgreSQL (`disaster_alerts` table).
+4. **Role-Based Access Control (RBAC)**: Three roles (`user`, `responder`, `admin`) enforced in both backend middleware (`authorize(...)`) and frontend route/UI guards (`ProtectedRoute`).
+5. **Clean Folder Structure**: Organized by `config/`, `controllers/`, `middleware/`, `models/`, `routes/`, `scripts/`, `utils/`, `tests/` on the backend and `config/`, `services/`, `context/`, `data/`, `utils/`, `components/{alerts,auth,landing,layout,ui}/`, `pages/` on the frontend.
+
+### Sprint 4 RBAC Matrix
+
+| Resource / Action | `user` (Citizen) | `responder` | `admin` |
+| --- | --- | --- | --- |
+| View Alerts (`/api/alerts`, `/alerts/:id`) | Allowed | Allowed | Allowed |
+| Create & Edit Alerts (`POST`, `PUT /api/alerts`) | 403 Forbidden | Allowed | Allowed |
+| Delete Alerts (`DELETE /api/alerts/:id`) | 403 Forbidden | 403 Forbidden | Allowed |
+| Manage Users & Roles (`/api/users`, `/admin`) | 403 Forbidden | 403 Forbidden | Allowed |
+
+### Sprint 4 Demonstration Video Guide (English, ≤ 5:59)
+
+1. **0:00 – 0:45 — Introduction & GitHub Commits**: Introduce the Disaster Alert & Community Notification System (Sprint 4), show the GitHub repo and spaced commit history.
+2. **0:45 – 1:45 — Folder Structure & Validation**: Walk through `backend/src/` and `frontend/src/`, then test `/register` validation (password strength meter, phone, required Terms checkbox) and `/login`.
+3. **1:45 – 3:30 — Disaster Alerts CRUD**: Open `/alerts`, filter by severity/category, publish a new alert, view `/alerts/:id`, edit status, and delete as `admin`.
+4. **3:30 – 4:45 — RBAC Demonstration**: Show `user` (read-only), `responder` (create/edit without delete), and `admin` (full CRUD + `/admin` User & Role Management).
+5. **4:45 – 5:40 — Frontend Pages & Closing**: Tour `/shelters`, `/preparedness`, `/contacts`, `/profile`, and show `npm test` passing in the terminal.
+
+---
+
 ## Sprint 2 Overview
 
 Sprint 2 builds on Sprint 1's authentication API and adds:

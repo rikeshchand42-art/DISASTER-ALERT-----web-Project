@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Container from "../components/layout/Container";
 import Card from "../components/ui/Card";
@@ -33,22 +33,25 @@ export default function AlertDetail() {
   const canManage = Boolean(user && ["admin", "responder"].includes(user.role));
   const canDelete = Boolean(user && user.role === "admin");
 
-  const loadAlert = useCallback(async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const data = await fetchAlertById(id);
-      setAlert(data.alert);
-    } catch (err) {
-      setError(err.message || "Unable to load disaster alert.");
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
   useEffect(() => {
-    loadAlert();
-  }, [loadAlert]);
+    let active = true;
+    fetchAlertById(id)
+      .then((data) => {
+        if (active) {
+          setAlert(data.alert);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (active) setError(err.message || "Unable to load disaster alert.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   async function handleUpdate(payload) {
     const data = await updateAlert(alert.id, payload);

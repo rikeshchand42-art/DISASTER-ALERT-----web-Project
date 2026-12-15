@@ -30,11 +30,10 @@ export default function AdminPanel() {
   const [feedback, setFeedback] = useState("");
 
   const loadUsers = useCallback(async () => {
-    setLoading(true);
-    setError("");
     try {
       const data = await fetchUsers();
       setUsers(data.users || []);
+      setError("");
     } catch (err) {
       setError(err.message || "Unable to load users.");
     } finally {
@@ -43,8 +42,24 @@ export default function AdminPanel() {
   }, []);
 
   useEffect(() => {
-    loadUsers();
-  }, [loadUsers]);
+    let active = true;
+    fetchUsers()
+      .then((data) => {
+        if (active) {
+          setUsers(data.users || []);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (active) setError(err.message || "Unable to load users.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleRoleChange(targetUser, role) {
     setError("");

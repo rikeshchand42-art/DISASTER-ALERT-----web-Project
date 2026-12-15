@@ -61,12 +61,11 @@ export default function Alerts() {
   const canDelete = Boolean(user && user.role === "admin");
 
   const loadAlerts = useCallback(async () => {
-    setLoading(true);
-    setError("");
     try {
       const data = await fetchAlerts(filters);
       setAlerts(data.alerts || []);
       if (data.stats) setStats(data.stats);
+      setError("");
     } catch (err) {
       setError(err.message || "Unable to load disaster alerts.");
     } finally {
@@ -75,8 +74,25 @@ export default function Alerts() {
   }, [filters]);
 
   useEffect(() => {
-    loadAlerts();
-  }, [loadAlerts]);
+    let active = true;
+    fetchAlerts(filters)
+      .then((data) => {
+        if (active) {
+          setAlerts(data.alerts || []);
+          if (data.stats) setStats(data.stats);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (active) setError(err.message || "Unable to load disaster alerts.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [filters]);
 
   function handleFilterChange(event) {
     const { name, value } = event.target;
