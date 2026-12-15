@@ -19,6 +19,19 @@ async function seedUsers() {
     });
   }
 
+  const existingResponder = await findByEmail("responder@disasteralert.com");
+  if (!existingResponder) {
+    await createUser({
+      name: "Emergency Responder",
+      email: "responder@disasteralert.com",
+      passwordHash: await bcrypt.hash("Responder@1234", 10),
+      phone: "+977-9800000002",
+      location: "Lalitpur Field Unit",
+      role: "responder",
+      acceptedTerms: true,
+    });
+  }
+
   const existingUser = await findByEmail("ritesh@disasteralert.com");
   if (!existingUser) {
     await createUser({
