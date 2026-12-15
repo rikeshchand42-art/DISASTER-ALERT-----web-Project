@@ -6,7 +6,7 @@ import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import { useAuth } from "../context/authStore";
-import { validateRegister } from "../utils/validators";
+import { getPasswordStrength, validateRegister } from "../utils/validators";
 
 export default function Register() {
   const { user, loading, register } = useAuth();
@@ -27,6 +27,16 @@ export default function Register() {
 
   if (!loading && user) {
     return <Navigate to="/dashboard" replace />;
+  }
+
+  const strength = getPasswordStrength(form.password);
+
+  function handleBlur(event) {
+    const { name } = event.target;
+    const fieldErrors = validateRegister(form);
+    if (fieldErrors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: fieldErrors[name] }));
+    }
   }
 
   function handleChange(event) {
@@ -154,8 +164,47 @@ export default function Register() {
           autoComplete="new-password"
           value={form.password}
           onChange={handleChange}
+          onBlur={handleBlur}
           error={errors.password}
         />
+
+        {form.password && (
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs">
+            <div className="flex items-center justify-between font-medium text-slate-700">
+              <span>Password strength</span>
+              <span
+                className={
+                  strength.label === "Strong"
+                    ? "text-emerald-700"
+                    : strength.label === "Medium"
+                    ? "text-amber-700"
+                    : "text-red-600"
+                }
+              >
+                {strength.label}
+              </span>
+            </div>
+            <div className="mt-1.5 grid grid-cols-5 gap-1">
+              {[1, 2, 3, 4, 5].map((bar) => (
+                <span
+                  key={bar}
+                  className={`h-1.5 rounded-full ${
+                    strength.score >= bar
+                      ? strength.label === "Strong"
+                        ? "bg-emerald-500"
+                        : strength.label === "Medium"
+                        ? "bg-amber-500"
+                        : "bg-red-500"
+                      : "bg-slate-200"
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="mt-1.5 text-slate-500">
+              Use 8+ chars with uppercase, lowercase, and a number.
+            </p>
+          </div>
+        )}
 
         <PasswordInput
           id="confirmPassword"
@@ -165,6 +214,7 @@ export default function Register() {
           autoComplete="new-password"
           value={form.confirmPassword}
           onChange={handleChange}
+          onBlur={handleBlur}
           error={errors.confirmPassword}
         />
 

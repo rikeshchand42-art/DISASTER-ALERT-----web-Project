@@ -37,6 +37,14 @@ export default function Login() {
     }
   }
 
+  function handleBlur(event) {
+    const { name } = event.target;
+    const fieldErrors = validateLogin(form);
+    if (fieldErrors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: fieldErrors[name] }));
+    }
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     const validationErrors = validateLogin(form);
@@ -99,6 +107,7 @@ export default function Login() {
           autoComplete="email"
           value={form.email}
           onChange={handleChange}
+          onBlur={handleBlur}
           error={errors.email}
         />
 
@@ -110,6 +119,7 @@ export default function Login() {
           autoComplete="current-password"
           value={form.password}
           onChange={handleChange}
+          onBlur={handleBlur}
           error={errors.password}
         />
 
