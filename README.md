@@ -24,14 +24,6 @@ Sprint 4 builds on the authentication and middleware foundation and adds:
 | Delete Alerts (`DELETE /api/alerts/:id`) | 403 Forbidden | 403 Forbidden | Allowed |
 | Manage Users & Roles (`/api/users`, `/admin`) | 403 Forbidden | 403 Forbidden | Allowed |
 
-### Sprint 4 Demonstration Video Guide (English, ≤ 5:59)
-
-1. **0:00 – 0:45 — Introduction & GitHub Commits**: Introduce the Disaster Alert & Community Notification System (Sprint 4), show the GitHub repo and spaced commit history.
-2. **0:45 – 1:45 — Folder Structure & Validation**: Walk through `backend/src/` and `frontend/src/`, then test `/register` validation (password strength meter, phone, required Terms checkbox) and `/login`.
-3. **1:45 – 3:30 — Disaster Alerts CRUD**: Open `/alerts`, filter by severity/category, publish a new alert, view `/alerts/:id`, edit status, and delete as `admin`.
-4. **3:30 – 4:45 — RBAC Demonstration**: Show `user` (read-only), `responder` (create/edit without delete), and `admin` (full CRUD + `/admin` User & Role Management).
-5. **4:45 – 5:40 — Frontend Pages & Closing**: Tour `/shelters`, `/preparedness`, `/contacts`, `/profile`, and show `npm test` passing in the terminal.
-
 ---
 
 ## Sprint 2 Overview
