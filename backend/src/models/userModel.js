@@ -13,7 +13,7 @@ export async function createUsersTable() {
       phone VARCHAR(20),
       location VARCHAR(255) DEFAULT 'Kathmandu, Nepal',
       role VARCHAR(20) NOT NULL DEFAULT 'user'
-        CHECK (role IN ('admin', 'user')),
+        CHECK (role IN ('admin', 'responder', 'user')),
       status VARCHAR(20) NOT NULL DEFAULT 'active'
         CHECK (status IN ('active', 'suspended')),
       accepted_terms BOOLEAN NOT NULL DEFAULT FALSE,
@@ -22,11 +22,17 @@ export async function createUsersTable() {
     )
   `);
 
-  // Non-destructive migration for existing Sprint 1 tables
+  // Non-destructive migration for existing Sprint 1/2 tables
   await pool.query(`
     ALTER TABLE users
       ADD COLUMN IF NOT EXISTS accepted_terms BOOLEAN NOT NULL DEFAULT FALSE,
       ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMP
+  `);
+
+  // Ensure role constraint allows 'admin', 'responder', and 'user'
+  await pool.query(`
+    ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+    ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'responder', 'user'));
   `);
 }
 
@@ -86,4 +92,27 @@ export async function updateUserPassword(id, passwordHash) {
     passwordHash,
     id,
   ]);
+}
+
+export async function listUsers() {
+  const result = await pool.query(
+    `SELECT ${PUBLIC_COLUMNS} FROM users ORDER BY created_at DESC`
+  );
+  return result.rows;
+}
+
+export async function updateUserRole(id, role) {
+  const result = await pool.query(
+    `UPDATE users SET role = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [role, id]
+  );
+  return result.rows[0];
+}
+
+export async function updateUserStatus(id, status) {
+  const result = await pool.query(
+    `UPDATE users SET status = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [status, id]
+  );
+  return result.rows[0];
 }
