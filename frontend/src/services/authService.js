@@ -27,3 +27,17 @@ export function fetchCurrentUser() {
 export function fetchTerms() {
   return apiRequest("/terms");
 }
+
+export function updateProfile(payload) {
+  return apiRequest("/auth/me", {
+    method: "PUT",
+    body: payload,
+  });
+}
+
+export function changePassword(payload) {
+  return apiRequest("/auth/change-password", {
+    method: "PUT",
+    body: payload,
+  });
+}
